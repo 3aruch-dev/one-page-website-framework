@@ -1,0 +1,11 @@
+/* A: cinema. Full-screen footage, a heavy centred name, black and white. All colour comes from the pictures. */
+[data-theme='a'] {
+  --paper: #fff; --panel: #f4f4f5; --ink: #161618; --quiet: #5c5c62;
+  --accent: #161618; --on-accent: #fff;
+  --deep: #0d0d0f; --on-deep: #fff;
+  --sans: 'Figtree Variable', 'Heebo Variable', system-ui, sans-serif; --display: var(--sans);
+  --display-weight: 850; --display-case: uppercase; --display-spacing: -0.022em; --heading-weight: 650;
+  --name-size: clamp(3.6rem, 9.5vw, 10rem);
+  --round: 1.5rem; --pill: 99px;
+  --empty: linear-gradient(135deg, #2b2b31, #55555f 45%, #1d1d21);
+}

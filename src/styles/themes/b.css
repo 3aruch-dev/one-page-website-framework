@@ -1,0 +1,26 @@
+/* B: editorial. Light paper, a serif name beside a tall picture, square corners, one deep green. */
+[data-theme='b'] {
+  --paper: #fbfbf8; --panel: #eef0ea; --ink: #1c2420; --quiet: #55605a;
+  --accent: #23493a; --on-accent: #fff;
+  --deep: #18342a; --on-deep: #f6f8f4;
+  --sans: 'Figtree Variable', 'Heebo Variable', system-ui, sans-serif; --display: 'Frank Ruhl Libre Variable', Georgia, serif;
+  --display-weight: 500; --display-case: none; --display-spacing: -0.02em; --heading-weight: 500;
+  --name-size: clamp(3.2rem, 7vw, 7rem);
+  --round: 0.2rem; --pill: 0.2rem;
+  --empty: linear-gradient(160deg, #b9c6bb, #8ea595 55%, #6f8a7a);
+}
+@media (min-width: 48rem) {
+  [data-theme='b'] .hero { grid-template-columns: 1fr 1fr; place-items: center start; }
+  [data-theme='b'] .backdrop { inset-inline-start: 50%; }
+}
+[data-theme='b'] .hero { background: var(--paper); color: var(--ink); text-align: start; }
+[data-theme='b'] .backdrop::after { display: none; }
+[data-theme='b'] .hero-text { justify-items: start; }
+[data-theme='b'] :is(h1, .hero-text p) { text-shadow: none; }
+[data-theme='b'] .hero .button { background: var(--accent); color: var(--on-accent); }
+[data-theme='b']:not(.scrolled) .bar { color: var(--ink); }
+[data-theme='b'] :is(.about, .offers, .gallery) :is(h2, .sub) { text-align: start; }
+@media (max-width: 47.99rem) {
+  [data-theme='b'] .hero { place-items: end start; }
+  [data-theme='b'] .backdrop { inset-block: 4.75rem 46%; }
+}

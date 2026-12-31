@@ -1,0 +1,77 @@
+{
+  "en": {
+    "title": "Accessibility statement",
+    "back": "Back to the website",
+    "updated": "Last updated: TODO: date",
+    "intro": "We want everyone to be able to use this website, including people with disabilities. This page explains what works, what does not work yet, and how to tell us about a problem.",
+    "sections": [
+      [
+        "What works",
+        "TODO: write only what was tested on the finished site. The website is made for keyboard use, small screens, zoom and screen readers, and its moving background has a stop button."
+      ],
+      [
+        "How it was checked",
+        "TODO: the date, the tool, the guideline and what was checked by hand."
+      ],
+      [
+        "What does not work yet",
+        "TODO: the known limits. Never leave this empty without a real test."
+      ],
+      [
+        "If something does not work for you",
+        "Tell us which page you were on, what you tried to do, and which device or assistive tool you use. We will try to fix it or give you the information in another way."
+      ]
+    ],
+    "contact": "Contact us about accessibility"
+  },
+  "he": {
+    "title": "הצהרת נגישות",
+    "back": "חזרה לאתר",
+    "updated": "עודכן לאחרונה: TODO: תאריך",
+    "intro": "חשוב לנו שכולם יוכלו להשתמש באתר הזה, גם אנשים עם מוגבלות. העמוד הזה מסביר מה עובד, מה עדיין לא עובד ואיך לספר לנו על בעיה.",
+    "sections": [
+      [
+        "מה עובד",
+        "TODO: לכתוב רק מה שנבדק באתר הגמור. האתר בנוי לשימוש במקלדת, למסכים קטנים, להגדלה ולקוראי מסך, ויש כפתור לעצירת הרקע הנע."
+      ],
+      [
+        "איך האתר נבדק",
+        "TODO: התאריך, הכלי, ההנחיות ומה נבדק ידנית."
+      ],
+      [
+        "מה עדיין לא עובד",
+        "TODO: המגבלות הידועות. לא להשאיר ריק בלי בדיקה אמיתית."
+      ],
+      [
+        "אם משהו לא עובד לכם",
+        "כתבו לנו באיזה עמוד הייתם, מה ניסיתם לעשות ובאיזה מכשיר או כלי עזר אתם משתמשים. ננסה לתקן את הבעיה או לתת לכם את המידע בדרך אחרת."
+      ]
+    ],
+    "contact": "יצירת קשר בנושא נגישות"
+  },
+  "es": {
+    "title": "Declaración de accesibilidad",
+    "back": "Volver al sitio web",
+    "updated": "Última actualización: TODO: fecha",
+    "intro": "Queremos que todas las personas puedan usar este sitio web, también las personas con discapacidad. Esta página explica qué funciona, qué no funciona todavía y cómo avisarnos de un problema.",
+    "sections": [
+      [
+        "Qué funciona",
+        "TODO: escribir solo lo que se ha probado en el sitio terminado. El sitio está hecho para usarse con teclado, en pantallas pequeñas, con zoom y con lectores de pantalla, y el fondo en movimiento se puede detener."
+      ],
+      [
+        "Cómo se ha comprobado",
+        "TODO: la fecha, la herramienta, la pauta y lo que se comprobó a mano."
+      ],
+      [
+        "Qué no funciona todavía",
+        "TODO: los límites conocidos. No dejarlo vacío sin una prueba real."
+      ],
+      [
+        "Si algo no te funciona",
+        "Dinos en qué página estabas, qué intentabas hacer y qué dispositivo o herramienta de apoyo usas. Intentaremos arreglarlo o darte la información de otra manera."
+      ]
+    ],
+    "contact": "Escríbenos sobre accesibilidad"
+  }
+}

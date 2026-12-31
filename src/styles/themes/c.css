@@ -1,0 +1,14 @@
+/* C: warm and direct. A strong colour, a big round name at the bottom corner, very round shapes. */
+[data-theme='c'] {
+  --paper: #fff; --panel: #eef3ff; --ink: #14204a; --quiet: #4b567c;
+  --accent: #2440e0; --on-accent: #fff;
+  --deep: #14204a; --on-deep: #fff;
+  --sans: 'Rubik Variable', system-ui, sans-serif; --display: var(--sans);
+  --display-weight: 750; --display-case: none; --display-spacing: -0.035em; --heading-weight: 650;
+  --name-size: clamp(3.4rem, 11vw, 11.5rem);
+  --round: 2.25rem; --pill: 99px;
+  --empty: linear-gradient(120deg, #2440e0, #4c6bff 50%, #ff7a59);
+}
+[data-theme='c'] .hero { place-items: end start; text-align: start; }
+[data-theme='c'] .hero-text { justify-items: start; padding-block-end: 4rem; }
+[data-theme='c'] .hero .button { background: #fff; color: var(--accent); }

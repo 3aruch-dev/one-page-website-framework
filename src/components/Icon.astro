@@ -1,0 +1,12 @@
+---
+// Outline icons from Tabler Icons (MIT), 24px grid.
+const paths = {
+  phone: ['M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2'],
+  instagram: ['M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z', 'M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0', 'M16.5 7.5v.01'],
+  next: ['M9 6l6 6l-6 6'],
+  pause: ['M8 5v14', 'M16 5v14'],
+  play: ['M7 4v16l13 -8z'],
+};
+const { name } = Astro.props as { name: keyof typeof paths };
+---
+<svg class={`i-${name}`} viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths[name].map((d) => <path d={d} />)}</svg>

@@ -1,0 +1,28 @@
+---
+// /directions/: the looks next to each other, on a computer and on a phone, with the same words. Gone when `draft` is off.
+import { site } from '../site';
+export const getStaticPaths = () => (site.draft ? [{ params: { draft: 'directions' } }] : []);
+const looks = Object.keys(import.meta.glob('../styles/themes/*.css')).map((f) => f.match(/([^/]+)\.css$/)![1]);
+---
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="robots" content="noindex" /><meta name="viewport" content="width=device-width" /><title>Choose a direction</title>
+    <style>
+      body { margin: 0; padding: 2rem; background: #e9e9ec; font: 500 1.1rem/1.4 system-ui; }
+      section { margin-block-end: 3rem; }
+      div { display: flex; gap: 1.25rem; }
+      .f { overflow: hidden; border-radius: 0.75rem; background: #fff; box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.15); }
+      iframe { border: 0; transform: scale(0.6); transform-origin: 0 0; }
+      .d { width: 864px; height: 486px; } .d iframe { width: 1440px; height: 810px; }
+      .p { width: 234px; height: 486px; } .p iframe { width: 390px; height: 810px; }
+    </style>
+  </head>
+  <body>
+    <h1>Which one feels right?</h1>
+    <p>Choose one, or say what to take from each. Judge the feeling only: the words and pictures are not final.</p>
+    {looks.map((x) => <section><h2>{x.toUpperCase()}</h2><div>
+      <span class="f d"><iframe src={`/?theme=${x}`} title={`${x}, computer`}></iframe></span>
+      <span class="f p"><iframe src={`/?theme=${x}`} title={`${x}, phone`}></iframe></span>
+    </div></section>)}
+  </body>
+</html>

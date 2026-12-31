@@ -1,0 +1,7 @@
+---
+// Official logo shapes from Simple Icons (CC0). To add a network, import its icon and add it to the list.
+import { siInstagram, siYoutube, siSpotify, siFacebook } from 'simple-icons';
+const { name } = Astro.props;
+const icon = { Instagram: siInstagram, YouTube: siYoutube, Spotify: siSpotify, Facebook: siFacebook }[name as string]!;
+---
+<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d={icon.path} /></svg>

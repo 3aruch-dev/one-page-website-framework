@@ -1,0 +1,180 @@
+---
+// The event date. A real date field holds the value, so the form still works without the script.
+// With the script, a calendar in the site's own style replaces the browser's.
+import Icon from './Icon.astro';
+const { label: words, name = 'date', required = true, firstDay = 0 } = Astro.props;
+const label = required ? `${words} *` : words;
+---
+<div class="when" data-week={firstDay}>
+  <label><input name={name} type="date" required={required} /><span>{words}</span></label>
+  <button class="pick" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-label={label}></button>
+  <div class="calendar" role="dialog" aria-label={label} hidden>
+    <div class="month">
+      <button class="prev" type="button"><Icon name="next" /></button>
+      <button class="title" type="button" aria-live="polite"></button>
+      <button class="next" type="button"><Icon name="next" /></button>
+    </div>
+    <table role="grid"><thead><tr></tr></thead><tbody></tbody></table>
+    <div class="months" hidden></div>
+  </div>
+</div>
+
+<script>
+  // Days are counted in UTC, so a clock change never moves a date.
+  const box = document.querySelector<HTMLElement>('.when')!;
+  const field = box.querySelector('input')!;
+  const pick = box.querySelector<HTMLButtonElement>('.pick')!;
+  const calendar = box.querySelector<HTMLElement>('.calendar')!;
+  const [prev, title, next] = box.querySelectorAll<HTMLButtonElement>('.month button');
+  const table = box.querySelector('table')!;
+  const months = box.querySelector<HTMLElement>('.months')!;
+  const { lang, dir } = document.documentElement;
+  const label = calendar.getAttribute('aria-label')!;
+
+  const say = (options: Intl.DateTimeFormatOptions) => {
+    const format = new Intl.DateTimeFormat(lang, { ...options, timeZone: 'UTC' });
+    return (d: Date) => format.format(d);
+  };
+  const full = say({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const short = say({ day: 'numeric', month: 'long', year: 'numeric' });
+  const monthYear = say({ month: 'long', year: 'numeric' });
+  const monthName = say({ month: 'short' });
+  const longDay = say({ weekday: 'long' });
+  const letter = say({ weekday: 'narrow' });
+  const at = (y: number, m: number, d = 1) => new Date(Date.UTC(y, m, d));
+  const iso = (d: Date) => d.toISOString().slice(0, 10);
+  const monthEnd = (y: number, m: number) => at(y, m + 1, 0).getUTCDate();
+  const now = () => { const d = new Date(); return at(d.getFullYear(), d.getMonth(), d.getDate()); };
+  // The same day in another month, or that month's last day when it is shorter.
+  const shift = (d: Date, by: number) => {
+    const first = at(d.getUTCFullYear(), d.getUTCMonth() + by);
+    return at(first.getUTCFullYear(), first.getUTCMonth(), Math.min(d.getUTCDate(), monthEnd(first.getUTCFullYear(), first.getUTCMonth())));
+  };
+  const week = Number(box.dataset.week); // 0 is Sunday first, 1 is Monday first. Set for each language in site.config.mjs.
+
+  let day = now(); // The day the arrow keys stand on. Its month is the one on show.
+  let year = false; // True while the twelve months are on show.
+
+  // Focus goes in after the draw, because the draw replaces the buttons.
+  const show = (to: Date, focus = false) => {
+    const today = now();
+    day = to < today ? today : to;
+    const y = day.getUTCFullYear();
+    const m = day.getUTCMonth();
+    title.textContent = year ? `${y}` : monthYear(day);
+    title.setAttribute('aria-expanded', `${year}`);
+    prev.setAttribute('aria-label', year ? `${y - 1}` : monthYear(at(y, m - 1)));
+    next.setAttribute('aria-label', year ? `${y + 1}` : monthYear(at(y, m + 1)));
+    prev.disabled = year ? y <= today.getUTCFullYear() : at(y, m) <= today;
+    table.hidden = year;
+    months.hidden = !year;
+    if (year) {
+      months.replaceChildren(...Array.from({ length: 12 }, (_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = monthName(at(y, i));
+        b.setAttribute('aria-label', monthYear(at(y, i)));
+        b.disabled = at(y, i + 1) <= today;
+        if (i === m) b.setAttribute('aria-current', 'true');
+        b.addEventListener('click', () => { year = false; show(shift(day, i - m), true); });
+        return b;
+      }));
+      if (focus) months.querySelector<HTMLElement>('[aria-current]')!.focus();
+      return;
+    }
+    const rows: HTMLTableRowElement[] = [];
+    const lead = (at(y, m).getUTCDay() - week + 7) % 7;
+    // Always six weeks, so the calendar keeps its height from month to month.
+    for (let i = 0; i < 42; i++) {
+      if (i % 7 === 0) rows.push(document.createElement('tr'));
+      const cell = rows.at(-1)!.insertCell();
+      const d = at(y, m, i - lead + 1);
+      if (d.getUTCMonth() !== m) continue;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = `${d.getUTCDate()}`;
+      b.setAttribute('aria-label', full(d));
+      b.disabled = d < today;
+      b.tabIndex = +d === +day ? 0 : -1;
+      if (+d === +today) b.setAttribute('aria-current', 'date');
+      cell.setAttribute('aria-selected', `${iso(d) === field.value}`);
+      b.addEventListener('click', () => choose(d));
+      cell.append(b);
+    }
+    table.tBodies[0].replaceChildren(...rows);
+    if (focus) table.querySelector<HTMLElement>('[tabindex="0"]')!.focus({ preventScroll: true });
+  };
+
+  const close = (back = false) => {
+    calendar.hidden = true;
+    pick.setAttribute('aria-expanded', 'false');
+    if (back) pick.focus({ preventScroll: true });
+  };
+  const open = () => {
+    year = false;
+    calendar.hidden = false;
+    pick.setAttribute('aria-expanded', 'true');
+    show(field.value ? new Date(field.value) : now(), true);
+    calendar.scrollIntoView({ block: 'nearest' });
+  };
+  const choose = (d: Date) => {
+    field.value = iso(d);
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+    close(true);
+  };
+  // The field looks like the others until it has a date.
+  const fill = () => {
+    field.toggleAttribute('data-filled', !!field.value);
+    pick.textContent = field.value && short(new Date(field.value));
+    pick.setAttribute('aria-label', field.value ? `${label}: ${pick.textContent}` : label);
+  };
+
+  table.tHead!.rows[0].append(...Array.from({ length: 7 }, (_, i) => {
+    const d = at(2023, 0, 1 + week + i); // 1 January 2023 was a Sunday.
+    const th = document.createElement('th');
+    th.scope = 'col';
+    th.abbr = longDay(d);
+    th.textContent = letter(d);
+    return th;
+  }));
+  box.classList.add('own');
+  field.tabIndex = -1;
+  field.parentElement!.setAttribute('aria-hidden', 'true'); // Screen readers get one date control, not two.
+  pick.hidden = false;
+  fill();
+
+  pick.addEventListener('click', () => (calendar.hidden ? open() : close()));
+  prev.addEventListener('click', () => {
+    show(shift(day, year ? -12 : -1));
+    if (prev.disabled) title.focus(); // A disabled button loses the keyboard.
+  });
+  next.addEventListener('click', () => show(shift(day, year ? 12 : 1)));
+  title.addEventListener('click', () => { year = !year; show(day, true); });
+  field.addEventListener('input', fill);
+  addEventListener('pageshow', fill); // The browser may bring back a date after this script runs.
+  field.form!.addEventListener('reset', () => setTimeout(fill));
+  // A missing date opens the calendar, but only when no field above it needs an answer first.
+  field.addEventListener('invalid', (e) => {
+    e.preventDefault();
+    if (field.form!.querySelector(':invalid') !== field) return;
+    // One question at a time: a later empty field would take the focus and close the calendar.
+    const wait = (later: Event) => later.preventDefault();
+    field.form!.addEventListener('invalid', wait, true);
+    setTimeout(() => field.form!.removeEventListener('invalid', wait, true));
+    open();
+  });
+
+  table.addEventListener('keydown', (e) => {
+    const ahead = dir === 'rtl' ? -1 : 1;
+    const column = (day.getUTCDay() - week + 7) % 7;
+    const days: Record<string, number> = { ArrowRight: ahead, ArrowLeft: -ahead, ArrowDown: 7, ArrowUp: -7, Home: -column, End: 6 - column };
+    const by: Record<string, number> = { PageDown: 1, PageUp: -1 };
+    if (e.key in days) show(at(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate() + days[e.key]), true);
+    else if (e.key in by) show(shift(day, by[e.key] * (e.shiftKey ? 12 : 1)), true);
+    else return;
+    e.preventDefault();
+  });
+  box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !calendar.hidden) close(true); });
+  box.addEventListener('focusout', (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget as Node)) close(); });
+  document.addEventListener('pointerdown', (e) => { if (!box.contains(e.target as Node)) close(); });
+</script>

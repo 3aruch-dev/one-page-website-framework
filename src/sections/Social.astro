@@ -1,0 +1,11 @@
+---
+import Brand from '../components/Brand.astro';
+import { social } from '../site';
+const { t } = Astro.props;
+---
+{social.length > 0 && (
+  <section class="social" id="social">
+    <h2>{t.socialHeading}</h2>
+    <div>{social.map(([name, href]) => <a class="icon" href={href} target="_blank" rel="noopener" aria-label={name}><Brand name={name} /></a>)}</div>
+  </section>
+)}

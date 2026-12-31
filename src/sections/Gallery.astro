@@ -1,0 +1,36 @@
+---
+// A row that scrolls sideways by touch, wheel, keyboard or the arrows. The arrows go round at both ends.
+import Icon from '../components/Icon.astro';
+import Media from '../components/Media.astro';
+import { media } from '../site';
+const { t, l } = Astro.props;
+const found = media('gallery');
+const items = found.length ? found : Array(5).fill(undefined);
+---
+<section class="gallery" id="gallery">
+  <h2 class="reveal">{t.galleryHeading}</h2>
+  <p class="sub reveal">{t.galleryText}</p>
+  <div class="rail reveal">
+    <ul>
+      {items.map((m, n) => (
+        <li>{m?.href ? <a href={m.href} target="_blank" rel="noopener" aria-label={`${t.galleryItem}, ${n + 1}`}><Media item={m} lang={l.code} /></a> : <Media item={m} lang={l.code} />}</li>
+      ))}
+    </ul>
+    <button class="prev" type="button" aria-label={t.previous}><Icon name="next" /></button>
+    <button class="next" type="button" aria-label={t.next}><Icon name="next" /></button>
+  </div>
+</section>
+<script>
+  const rail = document.querySelector<HTMLElement>('.rail')!;
+  const row = rail.querySelector('ul')!;
+  const go = (by: number) => {
+    const side = document.documentElement.dir === 'rtl' ? -1 : 1;
+    const at = Math.abs(row.scrollLeft);
+    const end = row.scrollWidth - row.clientWidth;
+    const step = (row.firstElementChild as HTMLElement).offsetWidth;
+    const to = by > 0 ? (at >= end - 4 ? 0 : at + step) : at <= 4 ? end : at - step;
+    row.scrollTo({ left: to * side, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  };
+  rail.querySelector('.prev')!.addEventListener('click', () => go(-1));
+  rail.querySelector('.next')!.addEventListener('click', () => go(1));
+</script>

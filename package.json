@@ -1,0 +1,28 @@
+{
+  "name": "website-framework",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/check-copy.mjs && astro build",
+    "check": "npm run build && node requests/test.mjs && node scripts/test-page.mjs",
+    "check:media": "node scripts/check-media.mjs",
+    "check:launch": "node scripts/check-launch.mjs && node scripts/check-media.mjs --launch && npm run check",
+    "shots": "npm run build && node scripts/shots.mjs",
+    "link-preview": "node scripts/link-preview.mjs",
+    "deploy": "npm run check:launch && cf deploy ./dist"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^6.0.1",
+    "@fontsource-variable/frank-ruhl-libre": "^6.0.1",
+    "@fontsource-variable/heebo": "^6.0.1",
+    "@fontsource-variable/rubik": "^6.0.1",
+    "astro": "^7.5.7",
+    "country-flag-emoji-polyfill": "^0.1.10"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "simple-icons": "^16.42.0"
+  }
+}

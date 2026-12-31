@@ -1,0 +1,19 @@
+---
+// Things to see, not to press: no links and no buttons. One short line on each card.
+import Media from '../components/Media.astro';
+import { media } from '../site';
+const { t, l } = Astro.props;
+const pictures = media('offers');
+---
+<section class="offers" id="offers">
+  <h2 class="reveal">{t.offersHeading}</h2>
+  <div class="cards">
+    {[1, 2, 3].map((n) => (
+      <article class="reveal">
+        <div class="pic"><Media item={pictures[n - 1]} lang={l.code} /></div>
+        <h3>{t[`offer${n}`]}</h3>
+        <p>{t[`offer${n}Text`]}</p>
+      </article>
+    ))}
+  </div>
+</section>

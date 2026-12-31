@@ -1,0 +1,137 @@
+{
+  "en": {
+    "title": "Privacy policy",
+    "back": "Back to the website",
+    "updated": "Last updated: TODO: date",
+    "intro": "This page explains, in plain words, what happens to your details when you visit this website or send a request. {name} is responsible for the details you send here.",
+    "sections": [
+      [
+        "What we collect",
+        "Only what you type into the contact form. TODO: list the fields. The email we receive also shows the date and time you sent the form."
+      ],
+      [
+        "Do you have to share it?",
+        "No. No law requires you to fill in the form. The fields marked with * are needed so we can reply, and without them the form can't be sent."
+      ],
+      [
+        "What we use it for",
+        "To answer you and prepare what you asked for. We don't sell your details or use them for advertising. TODO: confirm with the client."
+      ],
+      [
+        "Who else handles it",
+        "The website and its form run on Cloudflare, and your request arrives in our email inbox. TODO: name the email provider. They process the details for us, and they may do so outside your country. We share details with anyone else only if you ask us to, or if the law requires it."
+      ],
+      [
+        "How long we keep it",
+        "The website itself doesn't store your request. The email stays in our inbox for as long as we need it, or for as long as the law requires. You can ask us to delete it sooner."
+      ],
+      [
+        "Cookies and tracking",
+        "This website doesn't use advertising or visitor statistics tools, and it doesn't set cookies of its own. Cloudflare handles technical details such as your IP address to deliver the pages, protect the website and limit spam, and it may set a security cookie if it needs to."
+      ],
+      [
+        "Links to other websites",
+        "Some buttons take you to other services. Their own privacy policies apply there."
+      ],
+      [
+        "Photos and videos",
+        "TODO: keep this only if real people are shown. If you appear in a photo or video here and would like it removed, write to us and we will take it down."
+      ],
+      [
+        "Your choices",
+        "You can ask to see the details we have about you, to correct them or to delete them. Write to us at the address below. If you are not happy with our answer, you can contact the privacy authority where you live."
+      ]
+    ],
+    "contact": "Contact us about privacy"
+  },
+  "he": {
+    "title": "מדיניות פרטיות",
+    "back": "חזרה לאתר",
+    "updated": "עודכן לאחרונה: TODO: תאריך",
+    "intro": "העמוד הזה מסביר, במילים פשוטות, מה קורה לפרטים שלכם כשאתם מבקרים באתר או שולחים בקשה. {name} אחראי לפרטים שנשלחים כאן.",
+    "sections": [
+      [
+        "אילו פרטים נאספים",
+        "רק את מה שאתם כותבים בטופס יצירת הקשר. TODO: פירוט השדות. במייל שמגיע אלינו מופיעים גם התאריך והשעה שבהם נשלח הטופס."
+      ],
+      [
+        "האם חייבים למסור אותם?",
+        "לא. אין חובה חוקית למלא את הטופס. השדות המסומנים ב־* נחוצים כדי שנוכל לחזור אליכם, ובלעדיהם אי אפשר לשלוח את הטופס."
+      ],
+      [
+        "למה הפרטים משמשים",
+        "כדי לענות לכם ולהכין את מה שביקשתם. אנחנו לא מוכרים את הפרטים שלכם ולא משתמשים בהם לפרסום. TODO: לאשר עם הלקוח."
+      ],
+      [
+        "מי עוד מטפל בפרטים",
+        "האתר והטופס פועלים על השירות של Cloudflare, והבקשה מגיעה לתיבת המייל שלנו. TODO: שם ספק המייל. החברות האלה מעבדות את הפרטים עבורנו, וייתכן שהן עושות זאת מחוץ למדינה שלכם. נעביר פרטים לגורם אחר רק אם תבקשו או אם החוק מחייב."
+      ],
+      [
+        "כמה זמן הפרטים נשמרים",
+        "האתר עצמו לא שומר את הבקשה. המייל נשאר בתיבה שלנו כל עוד הוא נחוץ, או כל עוד החוק מחייב. אפשר לבקש מאיתנו למחוק אותו קודם."
+      ],
+      [
+        "עוגיות ומעקב",
+        "האתר לא משתמש בכלי פרסום או בכלים לסטטיסטיקת מבקרים, ולא יוצר עוגיות משלו. Cloudflare מטפלת בפרטים טכניים, כמו כתובת ה־IP שלכם, כדי להציג את העמודים, להגן על האתר ולהגביל ספאם, והיא עשויה ליצור עוגיית אבטחה אם יש בכך צורך."
+      ],
+      [
+        "קישורים לאתרים אחרים",
+        "חלק מהכפתורים מובילים לשירותים אחרים. שם חלה מדיניות הפרטיות שלהם."
+      ],
+      [
+        "תמונות וסרטונים",
+        "TODO: להשאיר רק אם מופיעים אנשים אמיתיים. אם אתם מופיעים בתמונה או בסרטון ורוצים שיוסרו, כתבו לנו ונסיר אותם."
+      ],
+      [
+        "הזכויות שלכם",
+        "אפשר לבקש לראות את הפרטים שיש לנו עליכם, לתקן אותם או למחוק אותם. כתבו לנו לכתובת שלמטה. אם התשובה לא מספקת אתכם, אפשר לפנות לרשות להגנת הפרטיות."
+      ]
+    ],
+    "contact": "יצירת קשר בנושא פרטיות"
+  },
+  "es": {
+    "title": "Política de privacidad",
+    "back": "Volver al sitio web",
+    "updated": "Última actualización: TODO: fecha",
+    "intro": "Esta página explica, con palabras sencillas, qué pasa con tus datos cuando visitas este sitio web o envías una solicitud. {name} es responsable de los datos que envías aquí.",
+    "sections": [
+      [
+        "Qué datos recogemos",
+        "Solo lo que escribes en el formulario de contacto. TODO: lista de campos. El correo que recibimos también muestra la fecha y la hora en que lo enviaste."
+      ],
+      [
+        "¿Es obligatorio darlos?",
+        "No. Ninguna ley te obliga a rellenar el formulario. Los campos marcados con * son necesarios para poder responderte, y sin ellos no se puede enviar."
+      ],
+      [
+        "Para qué los usamos",
+        "Para responderte y preparar lo que has pedido. No vendemos tus datos ni los usamos para publicidad. TODO: confirmar con el cliente."
+      ],
+      [
+        "Quién más los trata",
+        "El sitio web y su formulario funcionan con Cloudflare, y tu solicitud llega a nuestro correo. TODO: nombre del proveedor de correo. Estas empresas tratan los datos por nosotros, y pueden hacerlo fuera de tu país. Solo compartimos datos con alguien más si nos lo pides o si la ley lo exige."
+      ],
+      [
+        "Cuánto tiempo los guardamos",
+        "El sitio web no guarda tu solicitud. El correo se queda en nuestro buzón mientras lo necesitemos o mientras la ley lo exija. Puedes pedirnos que lo borremos antes."
+      ],
+      [
+        "Cookies y seguimiento",
+        "Este sitio web no usa herramientas de publicidad ni de estadísticas de visitas, y no crea cookies propias. Cloudflare trata datos técnicos, como tu dirección IP, para mostrar las páginas, proteger el sitio y limitar el spam, y puede crear una cookie de seguridad si hace falta."
+      ],
+      [
+        "Enlaces a otros sitios",
+        "Algunos botones te llevan a otros servicios. Allí se aplican sus propias políticas de privacidad."
+      ],
+      [
+        "Fotos y vídeos",
+        "TODO: dejar solo si aparecen personas reales. Si apareces en una foto o un vídeo y quieres que lo quitemos, escríbenos y lo retiraremos."
+      ],
+      [
+        "Tus opciones",
+        "Puedes pedirnos ver los datos que tenemos sobre ti, corregirlos o borrarlos. Escríbenos a la dirección de abajo. Si nuestra respuesta no te convence, puedes acudir a la autoridad de protección de datos de tu país."
+      ]
+    ],
+    "contact": "Escríbenos sobre privacidad"
+  }
+}

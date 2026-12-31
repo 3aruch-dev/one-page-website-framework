@@ -1,0 +1,44 @@
+---
+// The form is made from `fields` in site.config.mjs. It says "sent" only when the email really went out.
+import DateField from '../components/DateField.astro';
+import { copy, media, site } from '../site';
+const { t, l } = Astro.props;
+const [photo] = media('contact');
+---
+<section class="contact" id="contact">
+  {photo && <img class="photo" src={photo.src} alt="" style={photo.style} loading="lazy" />}
+  <h2 class="reveal">{t.formHeading}</h2>
+  <form class="reveal" method="post" data-required={t.required} data-invalid={t.invalid}>
+    {site.fields.map((f) => {
+      const label = t[`field.${f.name}`];
+      if (f.type === 'date') return <DateField name={f.name} label={label} required={!!f.required} firstDay={l.firstDay} />;
+      if (f.type === 'long') return <label><textarea name={f.name} rows="4" maxlength={f.max} placeholder=" " required={f.required}></textarea><span>{label}</span></label>;
+      return <label><input name={f.name} type={f.type} maxlength={f.max} autocomplete={f.autocomplete} dir={f.type === 'text' ? undefined : 'ltr'} pattern={f.type === 'tel' ? '(?:[^0-9]*[0-9]){7,}[^0-9]*' : undefined} placeholder=" " required={f.required} /><span>{label}</span></label>;
+    })}
+    <button class="button" type="submit" disabled>{t.send}</button>
+    <p role="status" data-sending={t.sending} data-sent={t.sent} data-failed={t.failed}></p>
+    <p class="fine">{t.formPrivacy} <a href={`${l.home}privacy/`}>{copy('privacy')[l.code].title}</a></p>
+  </form>
+</section>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.contact form')!;
+  // Browser messages follow the browser's language, so use the page's own.
+  form.querySelectorAll<HTMLInputElement>('input, textarea').forEach((el) => {
+    el.addEventListener('input', () => el.setCustomValidity(''));
+    el.addEventListener('invalid', () => el.setCustomValidity(el.validity.valueMissing ? form.dataset.required! : form.dataset.invalid!));
+  });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const status = form.querySelector<HTMLElement>('[role=status]')!;
+    const send = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+    const body = JSON.stringify(Object.fromEntries(new FormData(form)));
+    send.disabled = true;
+    status.textContent = status.dataset.sending!;
+    const sent = await fetch('/api/request', { method: 'POST', body, signal: AbortSignal.timeout?.(20000) }).then((r) => r.status === 204, () => false);
+    send.disabled = false;
+    status.textContent = sent ? status.dataset.sent! : status.dataset.failed!;
+    if (sent) form.reset(); // What was typed stays when it failed.
+  });
+  // The button starts off: without this script the browser would leave the page and the request would be lost.
+  form.querySelector<HTMLButtonElement>('[type=submit]')!.disabled = false;
+</script>

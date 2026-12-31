@@ -1,0 +1,10 @@
+---
+import Media from '../components/Media.astro';
+import { media } from '../site';
+const { t, l } = Astro.props;
+---
+<section class="about" id="about">
+  <header class="reveal"><h2>{t.aboutHeading}</h2><p>{t.aboutLine}</p></header>
+  <div class="pic reveal"><Media item={media('about')[0]} lang={l.code} /></div>
+  <div class="words reveal"><p>{t.about1}</p><p>{t.about2}</p></div>
+</section>

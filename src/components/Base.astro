@@ -1,0 +1,109 @@
+---
+// What every page shares: head, top bar, footer, and the behaviour that visitors expect without asking.
+import '../styles/fonts';
+import '../styles/site.css';
+import Brand from './Brand.astro';
+import { bar, copy, languages, site } from '../site';
+import.meta.glob('../styles/themes/*.css', { eager: true });
+const { l, title, description, path = '', plain = false } = Astro.props;
+const t = copy(l.code);
+const full = (href: string) => new URL(href, Astro.site).href;
+---
+<!doctype html>
+<html lang={l.code} dir={l.dir} data-theme={site.theme} class:list={{ scrolled: plain }}>
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    {site.draft && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={full(l.home + path)} />
+    {/* Raise v when the icon changes, because browsers keep the old one. */}
+    <link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml" />
+    {languages.map((x) => <link rel="alternate" hreflang={x.code} href={full(x.home + path)} />)}
+    <link rel="alternate" hreflang="x-default" href={full(languages[0].home + path)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={full(l.home + path)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {/* `npm run link-preview` draws it. Raise v after a change, because apps keep the old picture. */}
+    <meta property="og:image" content={full(`/link-${l.code}.png?v=1`)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // A refresh starts at the top: the browser forgets the last position, and an old "#about" is dropped.
+      history.scrollRestoration = 'manual';
+      if (location.hash && performance.getEntriesByType('navigation')[0]?.type === 'reload') history.replaceState(null, '', location.pathname + location.search);
+    </script>
+    {site.draft && <script is:inline set:html={`const look = new URLSearchParams(location.search).get('theme'); if (look) document.documentElement.dataset.theme = look;`} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="bar">
+      <a class="logo" href={plain ? l.home : '#top'}>{t.name}</a>
+      {!plain && (
+        <nav class="menu" aria-label={t.menu}>
+          {site.sections.includes('about') && <a href="#about">{t.navAbout}</a>}
+          {bar.map(([name, href]) => <a class="icon" href={href} target="_blank" rel="noopener" aria-label={name}><Brand name={name} /></a>)}
+        </nav>
+      )}
+      {languages.length > 1 && (
+        <nav class="langs" aria-label={t.language}>
+          {languages.map((x) => (
+            <a href={x.home + path} lang={x.code} hreflang={x.code} aria-label={x.name} aria-current={x.code === l.code ? 'page' : undefined}><span class="flag" aria-hidden="true">{x.flag}</span></a>
+          ))}
+        </nav>
+      )}
+      {!plain && <a class="button" href="#contact">{t.contact}</a>}
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      {['privacy', 'accessibility'].map((p) => <a href={`${l.home}${p}/`}>{copy(p)[l.code].title}</a>)}
+      {site.credit && <a href={site.credit.href} target="_blank" rel="noopener">{t.credit} <bdi>{site.credit.label}</bdi></a>}
+    </footer>
+    <script is:inline>
+      // In the page itself, so a click works before the script files arrive.
+      const plainClick = (e) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
+      // Links within the page scroll without adding "#about" to the address.
+      document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+        if (!plainClick(e)) return;
+        e.preventDefault();
+        const to = document.querySelector(a.hash);
+        to.scrollIntoView();
+        to.tabIndex = -1; // The next Tab goes on from here, as with a normal link.
+        to.focus({ preventScroll: true });
+        to.addEventListener('blur', () => to.removeAttribute('tabindex'), { once: true });
+      }));
+      // A language link keeps the visitor's place. It travels in the tab's storage, so the address stays clean.
+      document.querySelectorAll('.langs a').forEach((a) => a.addEventListener('click', (e) => {
+        if (!plainClick(e)) return;
+        const here = [...document.querySelectorAll('main > section')].filter((s) => s.getBoundingClientRect().top < innerHeight / 3).pop();
+        try { if (here && here.id !== 'top') sessionStorage.place = a.pathname + '#' + here.id; } catch {} // Storage can be blocked.
+      }));
+      try {
+        const [page, place] = (sessionStorage.place || '').split('#');
+        delete sessionStorage.place;
+        if (place && page === location.pathname) document.getElementById(place)?.scrollIntoView({ behavior: 'instant' });
+      } catch {}
+    </script>
+    <script>
+      import { polyfillCountryFlagEmojis } from 'country-flag-emoji-polyfill';
+      import flags from 'country-flag-emoji-polyfill/dist/TwemojiCountryFlags.woff2?url';
+      polyfillCountryFlagEmojis('Twemoji Country Flags', flags); // Chrome and Edge on Windows have no flag emojis.
+      const root = document.documentElement;
+      const hero = document.querySelector('.hero');
+      if (hero) {
+        const move = () => root.classList.toggle('scrolled', scrollY > 80);
+        addEventListener('scroll', move, { passive: true });
+        move();
+      }
+      // Sections settle in once. Without scripts they are simply there.
+      root.classList.add('js');
+      const settle = new IntersectionObserver((all) => all.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); settle.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.reveal').forEach((el) => settle.observe(el));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+---
+import Base from '../../components/Base.astro';
+import Hero from '../../sections/Hero.astro';
+import About from '../../sections/About.astro';
+import Offers from '../../sections/Offers.astro';
+import Gallery from '../../sections/Gallery.astro';
+import Contact from '../../sections/Contact.astro';
+import Social from '../../sections/Social.astro';
+import { copy, paths, site } from '../../site';
+export const getStaticPaths = paths;
+const { l } = Astro.props;
+const t = copy(l.code);
+const all = { about: About, offers: Offers, gallery: Gallery, contact: Contact, social: Social };
+const sections = site.sections.map((s) => all[s as keyof typeof all]);
+---
+<Base l={l} title={t.title} description={t.description}>
+  <Hero t={t} />
+  {sections.map((Section) => <Section t={t} l={l} />)}
+</Base>

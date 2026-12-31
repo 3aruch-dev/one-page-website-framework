@@ -1,0 +1,73 @@
+---
+// Who, what, one button. With several clips in the slot "hero", two players take turns so the next one is ready before the cut.
+import Icon from '../components/Icon.astro';
+import { media } from '../site';
+const { t } = Astro.props;
+const shots = media('hero');
+const clips = shots.filter((s) => s.video).map(({ src, style, to }) => ({ src, style, to }));
+const [first] = shots;
+---
+<section class="hero" id="top">
+  <div class="backdrop">
+    {!first && <div class="empty" aria-hidden="true"></div>}
+    {first && !first.video && <img src={first.src} alt="" style={first.style} fetchpriority="high" />}
+    {clips.length > 0 && (
+      <div class="reel" data-reel={JSON.stringify(clips)} aria-hidden="true">
+        <video class="on" muted playsinline preload="auto" tabindex="-1" src={clips[0].src} poster={first.poster} style={clips[0].style}></video>
+        <video muted playsinline preload="none" tabindex="-1"></video>
+      </div>
+    )}
+  </div>
+  <div class="hero-text">
+    <h1>{t.name}</h1>
+    <p>{t.what}</p>
+    <a class="button" href="#contact">{t.contact}</a>
+  </div>
+  {clips.length > 0 && <button class="icon stop" type="button" aria-label={t.pause} data-pause={t.pause} data-play={t.play}><Icon name="pause" /><Icon name="play" /></button>}
+</section>
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reel = document.querySelector<HTMLElement>('.reel');
+  const button = document.querySelector<HTMLButtonElement>('.stop');
+  let playing = !still;
+  let front: HTMLVideoElement | undefined, back: HTMLVideoElement;
+  const play = (v: HTMLVideoElement) => { v.play().catch(() => {}); };
+
+  // Clips further down play only while they are on screen.
+  const seen = new Set<Element>();
+  const loops = document.querySelectorAll<HTMLVideoElement>('main video[loop]');
+  const sync = () => {
+    loops.forEach((v) => (playing && seen.has(v) ? play(v) : v.pause()));
+    if (front) { if (playing) play(front); else front.pause(); }
+    button?.classList.toggle('stopped', !playing);
+    button?.setAttribute('aria-label', (playing ? button.dataset.pause : button.dataset.play)!);
+  };
+  const watch = new IntersectionObserver((all) => { all.forEach((e) => seen[e.isIntersecting ? 'add' : 'delete'](e.target)); sync(); }, { threshold: 0.2 });
+  loops.forEach((v) => watch.observe(v));
+
+  if (reel) {
+    const shots: { src: string; style: string; to?: number }[] = JSON.parse(reel.dataset.reel!);
+    [front, back] = reel.querySelectorAll('video');
+    let shot = 0;
+    const cue = () => { const next = shots[(shot + 1) % shots.length]; back.preload = 'auto'; back.style.cssText = next.style; back.src = next.src; };
+    // The next shot waits its turn, so on a slow connection it doesn't hold up this one.
+    const ready = (v: HTMLVideoElement) => (v.readyState > 3 ? cue() : v.addEventListener('canplaythrough', cue, { once: true }));
+    if (shots.length === 1) front.loop = true;
+    else {
+      const tick = (e: Event) => {
+        if (!playing || e.target !== front || (front!.currentTime < (shots[shot].to ?? Infinity) && !front!.ended)) return;
+        if (back.readyState < 3) { front!.currentTime = 0; play(front!); return; }
+        shot = (shot + 1) % shots.length;
+        [front, back] = [back, front!];
+        play(front);
+        front.classList.add('on');
+        back.classList.remove('on');
+        setTimeout(() => { back.pause(); ready(front!); }, 700);
+      };
+      for (const v of [front, back]) for (const type of ['timeupdate', 'ended']) v.addEventListener(type, tick);
+      if (playing) ready(front);
+    }
+  }
+  sync();
+  button?.addEventListener('click', () => { playing = !playing; sync(); });
+</script>

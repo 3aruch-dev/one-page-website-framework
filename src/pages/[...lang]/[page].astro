@@ -1,0 +1,22 @@
+---
+// Privacy and accessibility: one template, the text in src/copy/privacy.json and accessibility.json.
+import Base from '../../components/Base.astro';
+import { copy, paths, site } from '../../site';
+export const getStaticPaths = () => ['privacy', 'accessibility'].flatMap((page) => paths().map((p) => ({ params: { ...p.params, page }, props: p.props })));
+const { l } = Astro.props;
+const { page } = Astro.params;
+const { name } = copy(l.code);
+const p = copy(page)[l.code];
+const intro = p.intro.replace('{name}', name);
+---
+<Base l={l} title={`${p.title}, ${name}`} description={intro} path={`${page}/`} plain>
+  <article class="policy">
+    <h1>{p.title}</h1>
+    <p>{p.updated}</p>
+    <p>{intro}</p>
+    {p.sections.map(([heading, text]: string[]) => <><h2>{heading}</h2><p>{text}</p></>)}
+    <h2>{p.contact}</h2>
+    <p><a href={`mailto:${site.privacyEmail}`} dir="ltr">{site.privacyEmail}</a></p>
+    <p><a href={l.home}>{p.back}</a></p>
+  </article>
+</Base>

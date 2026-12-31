@@ -1,0 +1,8 @@
+---
+// A link that leaves the site. Without an address yet, it says "coming soon" instead of going nowhere.
+const { href, soon, ...rest } = Astro.props;
+const web = href?.startsWith('https:');
+---
+{href
+  ? <a href={href} target={web ? '_blank' : undefined} rel={web ? 'noopener' : undefined} {...rest}><slot /></a>
+  : <button type="button" data-soon={soon} {...rest}><slot /></button>}

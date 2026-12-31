@@ -1,0 +1,7 @@
+---
+// One photo or silent looping clip. With nothing in media.json yet, a marked empty space of the same size.
+const { item, eager = false } = Astro.props;
+---
+{!item ? <div class="empty" aria-hidden="true"></div>
+  : item.video ? <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" src={item.src} poster={item.poster} style={item.style}></video>
+  : <img src={item.src} alt={item.alt?.[Astro.props.lang] ?? ''} style={item.style} loading={eager ? 'eager' : 'lazy'} />}
